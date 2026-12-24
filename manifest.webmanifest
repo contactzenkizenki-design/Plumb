@@ -1,0 +1,19 @@
+{
+  "name": "PLUMB — Plumbing Business Manager",
+  "short_name": "PLUMB",
+  "description": "Offline-first plumbing quotations, invoices and business records.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101715",
+  "theme_color": "#101715",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
