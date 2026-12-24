@@ -1,13 +1,22 @@
-PLUMP — OFFLINE QUOTE STUDIO
+PLUMB — OFFLINE-FIRST PLUMBING BUSINESS APP
 
-START HERE
-Open index.html in a modern browser to use it immediately. Your quotes, invoices, services, business profile, payment records, expenses and notes are stored locally on that device/browser. No account or API key is required. Export backups regularly in Settings.
+The main application is index.html. It is hosted over HTTPS on Vercel and can be installed from a supported mobile or desktop browser using Install app / Add to Home Screen.
 
-INSTALL / PWA OFFLINE MODE
-The app itself runs offline on the device and stores each business's own actual records. On Android/iPhone, users can open index.html in a browser for direct use. For an app-like install with service-worker caching, first serve/host this folder over HTTPS (or localhost during development), open it in Chrome/Edge, and choose Install app / Add to Home Screen. Service workers are blocked on file://. Localhost is only reachable on the same device unless the seller sets up a LAN server; HTTPS hosting is the simplest buyer install route. Sending a quote as an email or WhatsApp message requires those services and internet; the app can generate/print the quote offline, and queue/prepare sharing when connectivity is available.
+OFFLINE USE
+- Open the app online once and sign in.
+- PLUMB stores working records in IndexedDB on that device.
+- Quotes, invoices, receipts, customers, materials/services, expenses and reports remain available offline.
+- Changes sync to the connected Supabase account when the device reconnects.
+- Email, WhatsApp sharing, password reset and cloud sync require an internet connection.
+- Export a backup regularly. Clearing browser data can remove local-only records that have not synced.
 
-SELLING THROUGH SELAR
-Create a digital product on Selar and upload this entire ZIP as the downloadable product. Test the buyer flow on real Android and iPhone devices, and configure a public HTTPS installation page/server if your customers are not comfortable unzipping files. A ZIP of web files is not a signed native APK/IPA and this package does not include an app-store build. Describe that the buyer receives a self-contained offline-first browser app. Buyers unzip it and open index.html, or host the folder on HTTPS to install it as a PWA. Include this README in the product download. Selar listing, pricing, checkout, tax and refund settings are configured in the seller's own Selar account; this package does not create or publish a Selar listing.
+INSTALL
+On Android, open the hosted PLUMB website in Chrome, use the browser menu, and choose Install app or Add to Home screen. The service worker caches the app shell and required interface assets so the app can reopen offline after its first successful online load.
 
-IMPORTANT
-Data stays in the browser's local storage; it is not automatically synced between devices. Users should export backups and keep them safe. Clearing browser data may erase local records. The Plump helper answers from the user's local profile, price list, quotes and saved notes; it is a deterministic offline assistant, not a cloud generative AI model.
+UPDATES
+The hosted version is updated by deploying a new version of the app. When a user next opens PLUMB while online, the newest app shell is fetched and replaces the cached version. Their locally stored business records are kept separately from the app files.
+
+DATA & SECURITY
+Each signed-in account can access only its own records through Supabase row-level security. The browser uses a public publishable key; never place a Supabase service-role or secret key in the HTML. Keep backups because local browser storage is device-specific.
+
+PLUMB is a browser-based installable web app, not a signed Android APK or iOS App Store package.
