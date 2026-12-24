@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PLUMB — Plumbing Business Manager</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PLUMB — Plumbing Business Manager by ZENKI</title>
 <link rel="manifest" href="/manifest.webmanifest"><link id="ic" rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="theme-color" content="#101916"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLUMB">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,7 @@ button:not(.alt):not(.del):not(#menu){background:var(--y);color:#15200d;border-c
 dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:22px;width:min(720px,94vw)}dialog::backdrop{background:#000a}
 .line{display:grid;grid-template-columns:110px 1fr 65px 90px 90px 50px;gap:6px;margin:6px 0}
 #toast{position:fixed;right:14px;bottom:20px;background:var(--y);color:#15200d;padding:10px 16px;border-radius:14px;z-index:8}#toast:empty{display:none}
-.auth{max-width:400px;margin:auto}.auth .bar>*{width:100%}
+.brand-footer{margin:38px 0 18px;text-align:center;color:var(--mut);font-size:12px;letter-spacing:.04em}.brand-footer strong{color:var(--tx);font-weight:700;letter-spacing:.12em}.auth .brand-footer{margin-top:28px}.auth{max-width:400px;margin:auto}.auth .bar>*{width:100%}
 @media(max-width:800px){header #menu{display:block}nav{transform:translateX(-120%);transition:transform .2s;width:250px}body.open nav{transform:none;box-shadow:0 0 0 100vmax #0009}main{margin:auto}.line{grid-template-columns:1fr 1fr}}
 #print{display:none}#print h1,#print h2{color:var(--doc)}@media print{body{background:#fff;color:#17211c}body>*{display:none!important}body>#print{display:block!important}#print td,#print th{border-color:#ccc}}
 .tools{flex-wrap:nowrap;align-items:center}.tools input{flex:1;width:auto;min-width:0}.tools select{width:auto;max-width:120px}.tools button{white-space:nowrap;margin-left:auto}
@@ -155,7 +155,7 @@ syncMsg='Synced';if(changed&&!$('#dlg').open)render()}catch(e){syncMsg='Sync fai
 addEventListener('online',sync);setInterval(sync,30000);
 
 /* forms */
-function form(title,fields,vals,done,extra=''){const g=$('#dlg');g.innerHTML=`<form><h2>${title}</h2>${fields.map(([k,l,t='text',o])=>`<label>${l}${t==='select'?`<select name="${k}">${o.map(x=>{const[v,n]=Array.isArray(x)?x:[x,x];return`<option value="${esc(v)}" ${v==vals[k]?'selected':''}>${esc(n)}</option>`}).join('')}</select>`:t==='area'?`<textarea name="${k}">${esc(vals[k])}</textarea>`:`<input name="${k}" type="${t==='req'?'text':t}" value="${esc(vals[k])}" ${k!=='job'&&['req','date','password'].includes(t)||['amount','price'].includes(k)?'required':''} ${t==='number'?'min="0" step="any"':''} ${t==='password'?'minlength="8"':''}>`}</label>`).join('')}${extra}<div class="bar"><button>Save</button><button type="button" class="alt" onclick="dlg.close()">Cancel</button></div></form>`;
+function form(title,fields,vals,done,extra=''){const g=$('#dlg');g.innerHTML=`<form><h2>${title}</h2>${fields.map(([k,l,t='text',o])=>`<label>${l}${t==='select'?`<select name="${k}">${o.map(x=>{const[v,n]=Array.isArray(x)?x:[x,x];return`<option value="${esc(v)}" ${v==vals[k]?'selected':''}>${esc(n)}</option>`}).join('')}</select>`:t==='area'?`<textarea name="${k}">${esc(vals[k])}</textarea>`:`<input name="${k}" type="${t==='req'?'text':t}" value="${esc(vals[k])}" ${k!=='job'&&['req','date','password'].includes(t)||['amount','price'].includes(k)?'required':''} ${t==='number'?'min="0" step="any"':''} ${t==='password'?'minlength="8"':''}>`}</label>`).join('')}${extra}<div class="bar"><button>Save</button><button type="button" class="alt" onclick="dlg.close()">Cancel</button></div><footer class="brand-footer">Powered by <strong>ZENKI</strong></footer></form>`;
 g.querySelector('form').onsubmit=async e=>{e.preventDefault();try{if(await done(Object.fromEntries(new FormData(e.target)))!==false){g.close();render();toast('Saved')}}catch(x){toast('Not saved: '+x.message)}};g.showModal()}
 const METHODS=['Cash','Bank transfer','Card','Mobile money','Cheque','Other'];
 const SIMPLE={customer:['Customer',[['name','Name','req'],['phone','Phone'],['email','Email','email'],['address','Address','area']]],
